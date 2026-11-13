@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import bgBio from '../../assets/bg-bio.png';
 import badgeV2 from '../../assets/google-data-analytics-v2.png';
 import badgeV3 from '../../assets/google-data-analytics-v3.png';
+import badgeAi from '../../assets/google-ai-professional.png';
 import { soundEngine } from '../utils/soundEngine';
 
 export default function BioSection() {
@@ -382,7 +383,34 @@ export default function BioSection() {
                 </div>
               </a>
 
-              {/* Cert 3: Full Stack ITBA */}
+              {/* Cert 3: Google AI Professional Certificate */}
+              <a
+                href="https://coursera.org/share/dd3a5af3a4392f1c071f235117b802fe"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-cert-card"
+                title="Ver credencial Google AI Professional Certificate en Coursera"
+                data-magnetic
+                onClick={() => soundEngine.playClick()}
+              >
+                <div className="hero-cert-img-box">
+                  <img src={badgeAi} alt="Google AI Professional Certificate" className="hero-cert-img" width="46" height="46" loading="lazy" />
+                </div>
+                <div className="hero-cert-info">
+                  <h5 className="hero-cert-title">Google AI Professional Certificate</h5>
+                  <div className="hero-cert-meta">
+                    <span className="hero-cert-ver">Coursera • Generative AI &amp; Workflows</span>
+                    <span className="hero-cert-date">nov 2026</span>
+                  </div>
+                </div>
+                <div className="hero-cert-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M7 17L17 7M7 7h10v10"></path>
+                  </svg>
+                </div>
+              </a>
+
+              {/* Cert 4: Full Stack ITBA */}
               <div className="hero-cert-card hero-cert-card-itba">
                 <div className="hero-cert-img-box hero-cert-icon-itba">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
