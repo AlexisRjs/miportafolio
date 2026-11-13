@@ -275,7 +275,7 @@ class InteractiveTerminal {
         <span class="yellow">Certificaciones:</span><br>
         - Google Data Analytics (v2) - Coursera (SQL, R, Tableau, Spreadsheets): <a href="https://www.coursera.org/account/accomplishments/professional-cert/certificate/UOZETYMOBH9C" target="_blank" style="color:#2997ff;">Verificar</a><br>
         - Google Data Analytics (v.3) - Credly: <a href="https://www.credly.com/badges/7187c248-fe57-402d-a017-b72be71df51d/public_url" target="_blank" style="color:#2997ff;">Verificar</a><br>
-        - Google AI Professional Certificate - Coursera: <a href="https://coursera.org/share/dd3a5af3a4392f1c071f235117b802fe" target="_blank" style="color:#2997ff;">Verificar</a><br>
+        - Google AI Professional Certificate - Coursera: <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/UHLUA99N6UK3" target="_blank" style="color:#2997ff;">Verificar</a><br>
         - Full Stack Developer MERN - ITBA (en curso)
       </div>
     `);

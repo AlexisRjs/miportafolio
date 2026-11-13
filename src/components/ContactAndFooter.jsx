@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
-import bgContact from '../../assets/bg-contact.png';
 import { soundEngine } from '../utils/soundEngine';
 
 export default function ContactAndFooter() {
@@ -65,27 +64,15 @@ export default function ContactAndFooter() {
   return (
     <>
       <section className="contact-section" id="contact">
-        <div className="section-bg-art" aria-hidden="true">
-          <img src={bgContact} alt="" className="section-bg-art-img" loading="lazy" decoding="async" />
-          <div className="section-bg-art-overlay"></div>
-        </div>
         <div className="container">
           <div className="section-header">
-            <span className="section-tag">Conexión</span>
             <h2 className="section-title">Hablemos de tu Próximo Desafío</h2>
             <p className="section-description">
               ¿Tienes un proyecto de desarrollo web o una necesidad de análisis de datos? Inicia una conversación directa.
             </p>
           </div>
 
-          <div 
-            className="contact-card-box" 
-            data-border-glow
-            data-glow-colors="rgba(255,255,255,0.95), rgba(210,230,255,0.85), rgba(41,151,255,0.45)"
-            data-edge-sensitivity="65" 
-            data-border-radius="24" 
-            data-glow-radius="110"
-          >
+          <div className="contact-card-box">
             <div className="contact-info-col">
               <div>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', fontWeight: 700, marginBottom: '12px' }}>
@@ -209,7 +196,6 @@ export default function ContactAndFooter() {
       {/* FOOTER CON MARQUEE BIDIRECCIONAL */}
       <footer className="footer">
         <div className="container" style={{ textAlign: 'center', marginBottom: '28px' }}>
-          <span className="section-tag">Dominio Técnico &amp; Herramientas</span>
           <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', fontWeight: 700, marginTop: '8px' }}>
             Stack Tecnológico Principal
           </h3>

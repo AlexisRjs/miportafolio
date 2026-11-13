@@ -1,5 +1,4 @@
 import React, { useRef, useEffect } from 'react';
-import bgHero from '../../assets/bg-hero.png';
 import LanyardCard from './LanyardCard';
 import { soundEngine } from '../utils/soundEngine';
 
@@ -236,11 +235,6 @@ export default function HeroSection() {
 
   return (
     <section className="hero" id="hero" ref={heroRef}>
-      <div className="section-bg-art" aria-hidden="true">
-        <img src={bgHero} alt="" className="section-bg-art-img" loading="eager" decoding="async" />
-        <div className="section-bg-art-overlay"></div>
-      </div>
-
       <div className="container hero-grid">
         {/* Left Hero Details */}
         <div className="hero-content">

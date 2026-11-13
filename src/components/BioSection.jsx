@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import bgBio from '../../assets/bg-bio.png';
 import badgeV2 from '../../assets/google-data-analytics-v2.png';
 import badgeV3 from '../../assets/google-data-analytics-v3.png';
 import badgeAi from '../../assets/google-ai-professional.png';
+import logoUtn from '../../assets/utn-logo.png';
+import logoItba from '../../assets/itba-logo.png';
 import { soundEngine } from '../utils/soundEngine';
 
 export default function BioSection() {
@@ -15,13 +16,8 @@ export default function BioSection() {
 
   return (
     <section className="bio-section" id="bio">
-      <div className="section-bg-art" aria-hidden="true">
-        <img src={bgBio} alt="" className="section-bg-art-img" loading="lazy" decoding="async" />
-        <div className="section-bg-art-overlay"></div>
-      </div>
       <div className="container">
         <div className="section-header">
-          <span className="section-tag">Perfil &amp; Enfoque</span>
           <h2 className="section-title">Ingeniería Web &amp; Datos</h2>
           <p className="section-description">
             Creación de aplicaciones web dinámicas con el Stack MERN y soluciones de análisis de datos para optimizar la toma de decisiones.
@@ -65,14 +61,7 @@ export default function BioSection() {
 
           {/* Right Column: Interactive Architecture Tabs */}
           <div className="bio-side-column">
-            <div 
-              className="arch-tabs-container"
-              data-border-glow
-              data-glow-colors="rgba(255,255,255,0.95), rgba(210,230,255,0.85), rgba(41,151,255,0.45)"
-              data-edge-sensitivity="45"
-              data-border-radius="22"
-              data-glow-radius="90"
-            >
+            <div className="arch-tabs-container">
               <div className="arch-tab-nav">
                 <button 
                   className={`tab-btn ${activeTab === 'backend' ? 'active' : ''}`}
@@ -274,10 +263,7 @@ export default function BioSection() {
                 onClick={() => soundEngine.playClick()}
               >
                 <div className="bio-edu-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                    <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
-                  </svg>
+                  <img src={logoUtn} alt="Logo UTN FRRO" className="bio-edu-logo" loading="lazy" />
                 </div>
                 <div className="bio-edu-info">
                   <div className="bio-edu-header">
@@ -301,10 +287,7 @@ export default function BioSection() {
                 onClick={() => soundEngine.playClick()}
               >
                 <div className="bio-edu-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                  </svg>
+                  <img src={logoItba} alt="Logo ITBA" className="bio-edu-logo bio-edu-logo-itba" loading="lazy" />
                 </div>
                 <div className="bio-edu-info">
                   <div className="bio-edu-header">
@@ -385,7 +368,7 @@ export default function BioSection() {
 
               {/* Cert 3: Google AI Professional Certificate */}
               <a
-                href="https://coursera.org/share/dd3a5af3a4392f1c071f235117b802fe"
+                href="https://www.coursera.org/account/accomplishments/specialization/certificate/UHLUA99N6UK3"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hero-cert-card"
@@ -413,10 +396,7 @@ export default function BioSection() {
               {/* Cert 4: Full Stack ITBA */}
               <div className="hero-cert-card hero-cert-card-itba">
                 <div className="hero-cert-img-box hero-cert-icon-itba">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                  </svg>
+                  <img src={logoItba} alt="Logo ITBA" className="bio-edu-logo bio-edu-logo-itba" loading="lazy" />
                 </div>
                 <div className="hero-cert-info">
                   <h5 className="hero-cert-title">Full Stack Developer MERN</h5>

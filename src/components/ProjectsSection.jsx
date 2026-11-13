@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import bgProjects from '../../assets/bg-projects.png';
 import { projectsData } from '../data/projectsData';
 import { soundEngine } from '../utils/soundEngine';
 
@@ -31,13 +30,8 @@ export default function ProjectsSection() {
   return (
     <>
       <section className="projects-section" id="projects">
-        <div className="section-bg-art" aria-hidden="true">
-          <img src={bgProjects} alt="" className="section-bg-art-img" loading="lazy" decoding="async" />
-          <div className="section-bg-art-overlay"></div>
-        </div>
         <div className="container">
           <div className="section-header">
-            <span className="section-tag">Casos de Estudio</span>
             <h2 className="section-title">Proyectos Seleccionados</h2>
             <p className="section-description">
               Soluciones de software, aplicaciones web y herramientas analíticas desarrolladas con tecnologías modernas y arquitectura limpia.
@@ -75,11 +69,6 @@ export default function ProjectsSection() {
               <article 
                 key={p.id}
                 className="project-card"
-                data-border-glow
-                data-glow-colors="rgba(255,255,255,0.95), rgba(210,230,255,0.85), rgba(41,151,255,0.45)"
-                data-edge-sensitivity="40"
-                data-border-radius="24"
-                data-glow-radius="90"
               >
                 <div className="project-media">
                   {p.image ? (

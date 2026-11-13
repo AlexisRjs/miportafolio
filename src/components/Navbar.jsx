@@ -95,9 +95,17 @@ export default function Navbar({ currentSection = 'hero' }) {
 
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
-    document.documentElement.setAttribute('data-theme', nextTheme);
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
+    root.setAttribute('data-theme', nextTheme);
     localStorage.setItem('theme', nextTheme);
+    void root.offsetHeight;
+    setTheme(nextTheme);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        root.classList.remove('theme-switching');
+      });
+    });
     soundEngine.playToggle();
   };
 
