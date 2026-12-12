@@ -229,8 +229,8 @@ export default function HeroSection() {
   }, []);
 
   const techPills = [
-    'JavaScript (ES6+)', 'React', 'Node.js', 'Express.js', 'MongoDB',
-    'SQL', 'Python', 'Power BI', 'R', 'Tableau', 'Git'
+    'JavaScript', 'React', 'Node.js', 'Express.js', 'MongoDB',
+    'SQL', 'Python', 'Power BI', 'Git/GitHub'
   ];
 
   return (
@@ -244,7 +244,7 @@ export default function HeroSection() {
           </h1>
 
           <p className="hero-subtitle">
-            Estudiante de Ingeniería en Sistemas especializado en desarrollo web con el <strong>Stack MERN</strong> (MongoDB, Express, React, Node.js) y análisis estratégico de datos con <strong>SQL, Python, Power BI, R y Tableau</strong>.
+            Estudiante de Ingeniería en Sistemas especializado en desarrollo web con el <strong>Stack MERN</strong> (MongoDB, Express, React, Node.js) y análisis estratégico de datos con <strong>SQL, Python y Power BI</strong>.
           </p>
 
           <div className="hero-tags">
