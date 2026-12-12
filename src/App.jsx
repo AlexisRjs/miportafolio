@@ -10,9 +10,6 @@ import ContactAndFooter from './components/ContactAndFooter';
 export default function App() {
   return (
     <div className="portfolio-app-root">
-      {/* Background vignette subtle noise overlay */}
-      <div className="noise-overlay" aria-hidden="true"></div>
-
       {/* Top Scroll Progress Bar (Inverted Theme Color) */}
       <ScrollProgressBar />
 
