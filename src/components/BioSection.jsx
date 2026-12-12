@@ -40,7 +40,7 @@ export default function BioSection() {
             <div style={{ display: 'flex', gap: '16px', marginTop: '8px' }}>
               <a 
                 href="#terminal" 
-                className="btn btn-secondary btn-sm"
+                className="btn btn-secondary btn-sm bio-terminal-cta"
                 onClick={() => soundEngine.playClick()}
               >
                 <span>Abrir Sandbox Terminal</span>
@@ -263,7 +263,7 @@ export default function BioSection() {
                 onClick={() => soundEngine.playClick()}
               >
                 <div className="bio-edu-icon">
-                  <img src={logoUtn} alt="Logo UTN FRRO" className="bio-edu-logo" loading="lazy" />
+                  <img src={logoUtn} alt="Logo UTN FRRO" className="bio-edu-logo bio-edu-logo-utn" loading="lazy" />
                 </div>
                 <div className="bio-edu-info">
                   <div className="bio-edu-header">
@@ -394,7 +394,15 @@ export default function BioSection() {
               </a>
 
               {/* Cert 4: Full Stack ITBA */}
-              <div className="hero-cert-card hero-cert-card-itba">
+              <a
+                href="https://view.pok.tech/c/6fecf480-f154-48ef-a32b-1bc68103b45c"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-cert-card hero-cert-card-itba"
+                title="Ver credencial oficial Full Stack Developer MERN — ITBA"
+                data-magnetic
+                onClick={() => soundEngine.playClick()}
+              >
                 <div className="hero-cert-img-box hero-cert-icon-itba">
                   <img src={logoItba} alt="Logo ITBA" className="bio-edu-logo bio-edu-logo-itba" loading="lazy" />
                 </div>
@@ -402,10 +410,15 @@ export default function BioSection() {
                   <h5 className="hero-cert-title">Full Stack Developer MERN</h5>
                   <div className="hero-cert-meta">
                     <span className="hero-cert-ver">ITBA • React, Node, Express, MongoDB</span>
+                    <span className="hero-cert-date">dic 2026</span>
                   </div>
                 </div>
-                <span className="cert-status-tag" style={{ marginLeft: 'auto' }}>en curso</span>
-              </div>
+                <div className="hero-cert-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M7 17L17 7M7 7h10v10"></path>
+                  </svg>
+                </div>
+              </a>
             </div>
           </div>
         </div>
