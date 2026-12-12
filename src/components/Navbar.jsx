@@ -253,7 +253,9 @@ export default function Navbar({ currentSection = 'hero' }) {
           </div>
 
           <ul className="mobile-nav-list" id="mobile-nav-list">
-            {navLinks.map((link) => (
+            {navLinks
+              .filter((link) => link.id !== 'terminal')
+              .map((link) => (
               <li key={link.id}>
                 <a
                   href={`#${link.id}`}
