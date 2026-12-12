@@ -39,27 +39,29 @@ export default function ContactAndFooter() {
   };
 
   const marqueeRow1 = [
-    { name: 'JavaScript', color: '#f7df1e' },
-    { name: 'React', color: '#61dafb' },
-    { name: 'MongoDB', color: '#47a248' },
-    { name: 'Node.js', color: '#5fa04e' },
-    { name: 'Express.js', color: '#ffffff' },
-    { name: 'Python', color: '#3776ab' },
-    { name: 'Power BI', color: '#f2c811' },
-    { name: 'SQL & Bases de Datos', color: '#00758f' },
+    { name: 'JavaScript' },
+    { name: 'React' },
+    { name: 'MongoDB' },
+    { name: 'Node.js' },
+    { name: 'Express.js' },
+    { name: 'Python' },
+    { name: 'Power BI' },
+    { name: 'SQL & Bases de Datos' },
   ];
 
   const marqueeRow2 = [
-    { name: 'Git & GitHub', color: '#f05032' },
-    { name: 'Pandas (Python)', color: '#150458' },
-    { name: 'RESTful APIs', color: '#009688' },
-    { name: 'JSON Web Tokens (JWT)', color: '#d63aff' },
-    { name: 'Excel', color: '#107c41' },
-    { name: 'Visualización de Datos', color: '#00b4d8' },
-    { name: 'E-Commerce MERN', color: '#00f5d4' },
-    { name: 'Puntos de Venta (POS)', color: '#3a86ff' },
-    { name: 'Tailwind & CSS3', color: '#38bdf8' },
+    { name: 'Git/GitHub' },
+    { name: 'Pandas (Python)' },
+    { name: 'APIs' },
+    { name: 'JWT' },
+    { name: 'Excel' },
+    { name: 'Visualización de Datos' },
+    { name: 'E-Commerce MERN' },
+    { name: 'Tailwind & CSS3' },
   ];
+
+  const track1Items = [...marqueeRow1, ...marqueeRow1];
+  const track2Items = [...marqueeRow2, ...marqueeRow2];
 
   return (
     <>
@@ -205,17 +207,15 @@ export default function ContactAndFooter() {
           {/* Carril 1: Sentido Izquierda */}
           <div className="marquee-row">
             <div className="marquee-content">
-              {marqueeRow1.map((item, idx) => (
+              {track1Items.map((item, idx) => (
                 <div key={idx} className="tech-marquee-badge">
-                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: item.color, display: 'inline-block' }}></span>
                   <span>{item.name}</span>
                 </div>
               ))}
             </div>
             <div className="marquee-content" aria-hidden="true">
-              {marqueeRow1.map((item, idx) => (
+              {track1Items.map((item, idx) => (
                 <div key={'dup-' + idx} className="tech-marquee-badge">
-                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: item.color, display: 'inline-block' }}></span>
                   <span>{item.name}</span>
                 </div>
               ))}
@@ -225,17 +225,15 @@ export default function ContactAndFooter() {
           {/* Carril 2: Sentido Opuesto (Reverse) */}
           <div className="marquee-row">
             <div className="marquee-content reverse">
-              {marqueeRow2.map((item, idx) => (
+              {track2Items.map((item, idx) => (
                 <div key={idx} className="tech-marquee-badge">
-                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: item.color, display: 'inline-block' }}></span>
                   <span>{item.name}</span>
                 </div>
               ))}
             </div>
             <div className="marquee-content reverse" aria-hidden="true">
-              {marqueeRow2.map((item, idx) => (
+              {track2Items.map((item, idx) => (
                 <div key={'dup2-' + idx} className="tech-marquee-badge">
-                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: item.color, display: 'inline-block' }}></span>
                   <span>{item.name}</span>
                 </div>
               ))}
