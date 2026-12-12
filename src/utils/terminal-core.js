@@ -11,67 +11,51 @@ class InteractiveTerminal {
     this.quickButtons = document.querySelectorAll('.quick-btn');
     this.history = [];
     this.historyIndex = -1;
-    this.isSabotaging = false;
 
-    // Command registry restricted strictly to the user's requested set
+    // Comandos en español (manteniendo alias comunes por compatibilidad)
     this.commands = {
-      // 1. Sabotear Código
-      sabotear: () => this.cmdSabotage(),
-      'sabotear codigo': () => this.cmdSabotage(),
-      'sabotear-codigo': () => this.cmdSabotage(),
-
-      // 2. Help
-      help: () => this.cmdHelp(),
       ayuda: () => this.cmdHelp(),
+      help: () => this.cmdHelp(),
 
-      // 3. Skills
-      skills: () => this.cmdSkills(),
       habilidades: () => this.cmdSkills(),
+      skills: () => this.cmdSkills(),
 
-      // 4. Projects
-      projects: () => this.cmdProjects(),
       proyectos: () => this.cmdProjects(),
+      projects: () => this.cmdProjects(),
 
-      // 5. Bio
       bio: () => this.cmdBio(),
-      about: () => this.cmdBio(),
       sobremi: () => this.cmdBio(),
+      'sobre mi': () => this.cmdBio(),
+      about: () => this.cmdBio(),
 
-      // 6. Contact
-      contact: () => this.cmdContact(),
       contacto: () => this.cmdContact(),
+      contact: () => this.cmdContact(),
 
-      // 7. MERN
       mern: () => this.cmdMern(),
       stack: () => this.cmdMern(),
 
-      // 8. Hack Your Computer (Interactive 3-second full-screen Matrix scare prank)
+      'hackear pc': () => this.cmdHack(),
+      hackear: () => this.cmdHack(),
       'hack your computer': () => this.cmdHack(),
       hack: () => this.cmdHack(),
 
-      // 9. Joke
-      joke: () => this.cmdJoke(),
       chiste: () => this.cmdJoke(),
+      joke: () => this.cmdJoke(),
 
-      // 10. Quote (en español)
-      quote: () => this.cmdQuote(),
       frase: () => this.cmdQuote(),
+      quote: () => this.cmdQuote(),
 
-      // 11. Ping
       ping: () => this.cmdPing(),
 
-      // 12. Secret
-      secret: () => this.cmdSecret(),
       secreto: () => this.cmdSecret(),
+      secret: () => this.cmdSecret(),
 
-      // 13. Theme
-      theme: () => this.cmdTheme(),
       tema: () => this.cmdTheme(),
+      theme: () => this.cmdTheme(),
 
-      // 14. Clear
+      limpiar: () => this.cmdClear(),
       clear: () => this.cmdClear(),
-      cls: () => this.cmdClear(),
-      limpiar: () => this.cmdClear()
+      cls: () => this.cmdClear()
     };
 
     this.init();
@@ -108,16 +92,6 @@ class InteractiveTerminal {
         e.preventDefault();
       }
     });
-
-    this.quickButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cmd = btn.getAttribute('data-cmd');
-        if (cmd) {
-          this.executeCommand(cmd);
-          if (window.soundEngine) window.soundEngine.playClick();
-        }
-      });
-    });
   }
 
   printLine(html) {
@@ -147,7 +121,7 @@ class InteractiveTerminal {
     } else if (this.commands[mainCmd]) {
       this.commands[mainCmd](rawTrim);
     } else {
-      this.printLine(`<span style="color:#ef4444;">Comando no reconocido: "${this.escapeHTML(rawTrim)}". Escribe <span class="cyan">help</span> para ver los comandos disponibles.</span>`);
+      this.printLine(`<span style="color:#ef4444;">Comando no reconocido: "${this.escapeHTML(rawTrim)}". Escribe <span class="cyan">ayuda</span> para ver los comandos disponibles.</span>`);
     }
   }
 
@@ -155,99 +129,34 @@ class InteractiveTerminal {
     this.printLine(`
       <div style="margin: 4px 0; line-height: 1.6; font-family: monospace;">
         <span class="cyan" style="font-weight:700;">COMANDOS DISPONIBLES:</span><br><br>
-        <span class="yellow">[PERFIL & CODIGO]</span><br>
-        &nbsp;&nbsp;<span class="emerald">skills</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Stack tecnologico y herramientas de desarrollo.<br>
-        &nbsp;&nbsp;<span class="emerald">projects</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lista de proyectos y enlaces a repositorios.<br>
-        &nbsp;&nbsp;<span class="emerald">bio</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Educacion formal y certificaciones profesionales.<br>
-        &nbsp;&nbsp;<span class="emerald">contact</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Informacion de contacto y perfiles tecnicos.<br>
-        &nbsp;&nbsp;<span class="emerald">mern</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Diagrama de flujo del Stack MERN.<br><br>
+        <span class="yellow">[PERFIL &amp; CODIGO]</span><br>
+        &nbsp;&nbsp;<span class="emerald">habilidades</span>&nbsp;&nbsp;&nbsp;&nbsp;Stack tecnologico y herramientas de desarrollo.<br>
+        &nbsp;&nbsp;<span class="emerald">proyectos</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lista de proyectos y enlaces a repositorios.<br>
+        &nbsp;&nbsp;<span class="emerald">bio</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Educacion formal y certificaciones profesionales.<br>
+        &nbsp;&nbsp;<span class="emerald">contacto</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Informacion de contacto y perfiles tecnicos.<br>
+        &nbsp;&nbsp;<span class="emerald">mern</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Diagrama de flujo del Stack MERN.<br><br>
         <span class="yellow">[INTERACCION]</span><br>
-        &nbsp;&nbsp;<span class="red" style="font-weight:700;">sabotear codigo</span>&nbsp;&nbsp;&nbsp;Colapso de CSS y autoreconstruccion en 3s.<br>
-        &nbsp;&nbsp;<span class="emerald" style="font-weight:700;">hack your computer</span>&nbsp;Simulacion de pantalla azul (BSOD) en pantalla completa durante 3s.<br>
-        &nbsp;&nbsp;<span class="emerald">joke</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Chiste de programacion.<br>
-        &nbsp;&nbsp;<span class="emerald">quote</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cita tecnica en español.<br>
-        &nbsp;&nbsp;<span class="emerald">ping</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Latencia de red simulada hacia localhost.<br>
-        &nbsp;&nbsp;<span class="emerald">secret</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Detalles de implementacion interactiva.<br><br>
+        &nbsp;&nbsp;<span class="emerald" style="font-weight:700;">hackear pc</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Simulacion de pantalla azul (BSOD) en pantalla completa durante 3s.<br>
+        &nbsp;&nbsp;<span class="emerald">chiste</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Chiste de programacion.<br>
+        &nbsp;&nbsp;<span class="emerald">frase</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cita tecnica en español.<br>
+        &nbsp;&nbsp;<span class="emerald">ping</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Latencia de red simulada hacia localhost.<br>
+        &nbsp;&nbsp;<span class="emerald">secreto</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Detalles de implementacion interactiva.<br><br>
         <span class="yellow">[SISTEMA]</span><br>
-        &nbsp;&nbsp;<span class="emerald">theme</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Alterna entre modo oscuro y claro.<br>
-        &nbsp;&nbsp;<span class="emerald">clear</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Limpia el buffer de la terminal.<br>
-        &nbsp;&nbsp;<span class="emerald">help</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Muestra este manual de ayuda.
+        &nbsp;&nbsp;<span class="emerald">tema</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Alterna entre modo oscuro y claro.<br>
+        &nbsp;&nbsp;<span class="emerald">limpiar</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Limpia la consola.<br>
+        &nbsp;&nbsp;<span class="emerald">ayuda</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Muestra este manual de ayuda.
       </div>
     `);
-  }
-
-  cmdSabotage() {
-    if (this.isSabotaging) return;
-    this.isSabotaging = true;
-
-    this.printLine(`<span style="color:#ef4444; font-weight:700;">[SABOTAGE] Ejecutando colapso visual de nodos del DOM...</span>`);
-
-    if (window.soundEngine) window.soundEngine.playClick();
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    const targetSelectors = [
-      '#navbar',
-      '#hero .hero-content',
-      '#hero .lanyard-wrapper',
-      '#bio .section-header',
-      '#bio .bio-grid',
-      '#projects .section-header',
-      '#projects .projects-filter-bar',
-      '#projects .projects-grid',
-      '#contact .section-header',
-      '#contact .contact-card-box',
-      '.footer',
-      '.floating-dock'
-    ].join(', ');
-
-    const elements = document.querySelectorAll(targetSelectors);
-    document.body.classList.add('sabotage-mode');
-
-    const fallClasses = ['sabotage-fall-left', 'sabotage-fall-right', 'sabotage-fall-center'];
-    elements.forEach((el, index) => {
-      el.classList.remove('sabotage-fall-left', 'sabotage-fall-right', 'sabotage-fall-center', 'sabotage-rebuilding');
-      const chosenClass = fallClasses[index % fallClasses.length];
-      el.classList.add(chosenClass);
-    });
-
-    let count = 3;
-    const interval = setInterval(() => {
-      count--;
-      if (count > 0) {
-        this.printLine(`<span style="color:#f97316;">[RESTORE] Restaurando componentes en ${count}s...</span>`);
-      }
-    }, 900);
-
-    setTimeout(() => {
-      clearInterval(interval);
-
-      elements.forEach((el) => {
-        el.classList.remove('sabotage-fall-left', 'sabotage-fall-right', 'sabotage-fall-center');
-        el.classList.add('sabotage-rebuilding');
-      });
-
-      setTimeout(() => {
-        elements.forEach((el) => {
-          el.classList.remove('sabotage-rebuilding');
-        });
-        document.body.classList.remove('sabotage-mode');
-        this.isSabotaging = false;
-      }, 950);
-
-      this.printLine(`<span class="emerald" style="font-weight:700;">[RESTORE_OK] Interfaz restaurada. Estado del DOM restablecido.</span>`);
-      if (window.soundEngine) window.soundEngine.playSuccess();
-    }, 3000);
   }
 
   cmdSkills() {
     this.printLine(`
       <div style="margin: 4px 0; font-family: monospace;">
-        <span class="cyan">[SKILLS] Tecnologias & Competencias Curriculares:</span><br>
-        - <span class="violet">Stack MERN (ITBA):</span> JavaScript (ES6+), ReactJS, Node.js, Express.js, MongoDB, Mongoose, REST APIs, JWT Auth.<br>
-        - <span class="violet">Data Analytics (Google):</span> SQL (consultas, JOINs, agregaciones), Python (Pandas, NumPy), R (Tidyverse, ggplot2), Tableau, Power BI (DAX), Spreadsheets.<br>
+        <span class="cyan">[HABILIDADES] Tecnologias &amp; Competencias Curriculares:</span><br>
+        - <span class="violet">Stack MERN (ITBA):</span> JavaScript, React, Node.js, Express.js, MongoDB, Mongoose, APIs, JWT.<br>
+        - <span class="violet">Data Analytics (Google):</span> SQL (consultas, JOINs, agregaciones), Python (Pandas, NumPy), Power BI (DAX), Excel.<br>
         - <span class="violet">Ingenieria en Sistemas (UTN FRRO):</span> Gestion de datos relacionales (SQL/DER/3FN), arquitectura de software, diagramas UML, POO, estructuras de datos y algoritmos, SO (hilos/memoria), redes TCP/IP.<br>
-        - <span class="violet">Desktop & Herramientas:</span> Tauri 2 (Rust), Git, GitHub, Linux, VS Code, Postman.
+        - <span class="violet">Desktop &amp; Herramientas:</span> Tauri 2 (Rust), Git/GitHub, Linux, VS Code, Postman.
       </div>
     `);
   }
@@ -255,10 +164,9 @@ class InteractiveTerminal {
   cmdProjects() {
     this.printLine(`
       <div style="margin: 4px 0; font-family: monospace;">
-        <span class="cyan">[PROJECTS] Proyectos Reales:</span><br>
-        1. <span class="emerald">LibreMath (Flagship):</span> Suite de ingenieria en Rust, Tauri 2, KaTeX y D3.js.<br>
+        <span class="cyan">[PROYECTOS] Proyectos Reales:</span><br>
+        1. <span class="emerald">LibreMath:</span> Suite de ingenieria en Rust, Tauri 2, KaTeX y D3.js.<br>
         2. <span class="emerald">E-Commerce MERN:</span> Plataforma comercial completa con catalogo reactivo, carrito y auth JWT.<br>
-        3. <span class="emerald">Auditorias Regional Rosario:</span> Cartografia SVG interactiva y dashboard analitico UNR.<br>
         <span class="yellow">Codigo fuente disponible en:</span> <a href="https://github.com/AlexisRjs" target="_blank" style="color:#2997ff;">github.com/AlexisRjs</a>
       </div>
     `);
@@ -268,15 +176,15 @@ class InteractiveTerminal {
     this.printLine(`
       <div style="margin: 4px 0; font-family: monospace;">
         <span class="cyan">Alexis Fernando Rojas | Full Stack Developer & Data Analyst</span><br>
-        Estudiante de Ingenieria en Sistemas de Informacion enfocado en arquitectura MERN, Tauri/Rust y analitica con SQL, Python, R, Tableau y Power BI.<br><br>
+        Estudiante de Ingenieria en Sistemas de Informacion enfocado en arquitectura MERN, Tauri/Rust y analitica con SQL, Python y Power BI.<br><br>
         <span class="yellow">Educacion:</span><br>
         - UTN FRRO: Ingenieria en Sistemas de Informacion (en curso)<br>
-        - ITBA: Desarrollo Web Full Stack MERN (en curso)<br><br>
+        - ITBA: Desarrollo Web Full Stack MERN (finalizado)<br><br>
         <span class="yellow">Certificaciones:</span><br>
-        - Google Data Analytics (v2) - Coursera (SQL, R, Tableau, Spreadsheets): <a href="https://www.coursera.org/account/accomplishments/professional-cert/certificate/UOZETYMOBH9C" target="_blank" style="color:#2997ff;">Verificar</a><br>
+        - Google Data Analytics (v2) - Coursera: <a href="https://www.coursera.org/account/accomplishments/professional-cert/certificate/UOZETYMOBH9C" target="_blank" style="color:#2997ff;">Verificar</a><br>
         - Google Data Analytics (v.3) - Credly: <a href="https://www.credly.com/badges/7187c248-fe57-402d-a017-b72be71df51d/public_url" target="_blank" style="color:#2997ff;">Verificar</a><br>
         - Google AI Professional Certificate - Coursera: <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/UHLUA99N6UK3" target="_blank" style="color:#2997ff;">Verificar</a><br>
-        - Full Stack Developer MERN - ITBA (en curso)
+        - Full Stack Developer MERN - ITBA: <a href="https://view.pok.tech/c/6fecf480-f154-48ef-a32b-1bc68103b45c" target="_blank" style="color:#2997ff;">Verificar</a>
       </div>
     `);
   }
@@ -284,7 +192,7 @@ class InteractiveTerminal {
   cmdContact() {
     this.printLine(`
       <div style="margin: 4px 0; font-family: monospace;">
-        <span class="cyan">[CONTACT] Canales de contacto:</span><br>
+        <span class="cyan">[CONTACTO] Canales de contacto:</span><br>
         - LinkedIn: <a href="https://www.linkedin.com/in/alexis-fernando-rojas-94922b250" target="_blank" style="color:#2997ff;">linkedin.com/in/alexis-fernando-rojas</a><br>
         - Instagram: <a href="https://instagram.com/alexisrojas.1" target="_blank" style="color:#2997ff;">@alexisrojas.1</a><br>
         - GitHub: <a href="https://github.com/AlexisRjs" target="_blank" style="color:#2997ff;">github.com/AlexisRjs</a><br>
@@ -296,24 +204,24 @@ class InteractiveTerminal {
   cmdMern() {
     this.printLine(`
       <div style="margin: 4px 0; font-family: monospace; font-size: 0.8rem; line-height: 1.4;">
-        <span class="cyan">[MERN_ARCHITECTURE]</span><br><br>
+        <span class="cyan">[ARQUITECTURA_MERN]</span><br><br>
         +-------------------------+<br>
         |   REACT (Frontend SPA)  | &lt;-- UI declarativa, Hooks, Context<br>
         +------------+------------+<br>
                      | HTTP / REST (JSON)<br>
         +------------v------------+<br>
-        |   EXPRESS + NODE.JS     | &lt;-- Middleware, Controladores, JWT Auth<br>
+        |   EXPRESS + NODE.JS     | &lt;-- Middleware, Controladores, JWT<br>
         +------------+------------+<br>
                      | Mongoose Driver<br>
         +------------v------------+<br>
-        |   MONGODB (Database)    | &lt;-- Colecciones NoSQL, Indexacion, Agregaciones<br>
+        |   MONGODB (Base Datos)  | &lt;-- Colecciones NoSQL, Indexacion, Agregaciones<br>
         +-------------------------+
       </div>
     `);
   }
 
   cmdHack() {
-    this.printLine(`<span style="color:#ef4444; font-weight:700;">[SYSTEM_CRASH] Ejecutando simulación de fallo del sistema...</span>`);
+    this.printLine(`<span style="color:#ef4444; font-weight:700;">[FALLO_SISTEMA] Ejecutando simulacion de fallo del sistema...</span>`);
     if (window.soundEngine) window.soundEngine.playClick();
 
     try {
@@ -429,8 +337,8 @@ class InteractiveTerminal {
 
       this.printLine(`
         <div style="margin: 6px 0; padding: 8px 12px; background: rgba(56, 189, 248, 0.08); border-left: 3px solid #38bdf8; font-family: monospace;">
-          <span class="cyan" style="font-weight:700;">[BSOD_PRANK_TERMINATED] Simulación de pantalla azul finalizada.</span><br>
-          <span class="emerald">Tranquilo, tu computadora no tiene ningún error. Fue solo una broma.</span>
+          <span class="cyan" style="font-weight:700;">[SIMULACION_FINALIZADA] Simulacion de pantalla azul finalizada.</span><br>
+          <span class="emerald">Tranquilo, tu computadora no tiene ningun error. Fue solo una broma.</span>
         </div>
       `);
       if (window.soundEngine) window.soundEngine.playSuccess();
@@ -472,11 +380,11 @@ class InteractiveTerminal {
   cmdSecret() {
     this.printLine(`
       <div style="margin: 4px 0; font-family: monospace;">
-        <span class="yellow">[DEBUG_INFO] Funciones interactivas del sitio:</span><br>
-        1. Lanyard Badge: Tarjeta interactiva con fisica pendular reactiva al cursor.<br>
-        2. Sabotaje: Comando <span class="red">sabotear codigo</span> ejecuta deformacion de nodos del DOM por 3s.<br>
-        3. Hack prank: Comando <span class="emerald">hack your computer</span> dispara simulacion Matrix en pantalla completa.<br>
-        4. Audio Synthesizer: Modulo Web Audio API para feedback sonoro sintetizado en tiempo real.
+        <span class="yellow">[INFO_SISTEMA] Funciones interactivas del sitio:</span><br>
+        1. Credencial Lanyard: Tarjeta interactiva con fisica pendular reactiva al cursor.<br>
+        2. Pantalla Azul: Comando <span class="emerald">hackear pc</span> ejecuta simulacion BSOD en pantalla completa.<br>
+        3. Sintetizador Web Audio: Feedback sonoro sintetizado en tiempo real.<br>
+        4. Tema Dinamico: Comando <span class="emerald">tema</span> alterna instantaneamente entre modo oscuro y claro.
       </div>
     `);
   }
@@ -486,13 +394,13 @@ class InteractiveTerminal {
     if (themeBtn) {
       themeBtn.click();
       const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      this.printLine(`<span class="cyan" style="font-family:monospace;">[THEME] Modo activo: <strong>${current.toUpperCase()}</strong></span>`);
+      this.printLine(`<span class="cyan" style="font-family:monospace;">[TEMA] Modo activo: <strong>${current.toUpperCase()}</strong></span>`);
     }
   }
 
   cmdClear() {
     this.body.innerHTML = '';
-    this.printLine(`<span class="cyan" style="font-family:monospace;">Terminal reiniciada. Escribe <span class="yellow">help</span> para consultar los comandos disponibles.</span>`);
+    this.printLine(`<span class="cyan" style="font-family:monospace;">Terminal reiniciada. Escribe <span class="yellow">ayuda</span> para consultar los comandos disponibles.</span>`);
   }
 
   escapeHTML(str) {
