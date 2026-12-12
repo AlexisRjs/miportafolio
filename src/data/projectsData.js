@@ -1,6 +1,5 @@
 import libremathImg from '../../assets/libremath.png';
 import muebleriaImg from '../../assets/muebleria-hermanos-jota.png';
-import auditoriasImg from '../../assets/auditorias universitarias.png';
 
 export const projectsData = [
   {
@@ -48,25 +47,6 @@ export const projectsData = [
     ],
     liveUrl: '#',
     githubUrl: 'https://github.com/julianmuinos/Grupo_F_Comision_2_TT_Sprint_3-4_Muebleria_hnos_J'
-  },
-  {
-    id: 'upl-regional-rosario',
-    category: 'data',
-    categoryLabel: 'Datos & Visualización • UNR',
-    title: 'Auditorías Universitarias - Regional Rosario',
-    shortDesc: 'Plataforma analítica con mapa vectorial interactivo de Rosario, rankings oficiales de auditoría y métricas de retención para la UNR.',
-    tags: ['JavaScript', 'SVG Interactivo', 'Data Visualization', 'CSS Glassmorphism'],
-    image: auditoriasImg,
-    visualGrad: 'linear-gradient(180deg, #141b2b 0%, #070913 100%)',
-    fullDesc: 'Plataforma interactiva de auditoría académica desarrollada para Universitarios por la Libertad Regional Rosario. Visualiza datos críticos de la Universidad Nacional de Rosario (UNR): tasa de graduación por cohorte, padrones de alumnos activos, costo por graduado efectivo y geolocalización de facultades e institutos mediante cartografía vectorial SVG personalizada.',
-    architecture: [
-      'Cartografía interactiva en SVG con delimitación de la costa del Río Paraná, cuadrícula de Rosario y nodos académicos',
-      'Visualización y ranking de métricas oficiales de auditoría con comparativas regionales y nacionales',
-      'Interfaz glassmorphism de alto contraste y animaciones sutiles para maximizar la legibilidad de datos',
-      'Desarrollo modular en JavaScript nativo optimizado para fluidez total a 60fps'
-    ],
-    liveUrl: 'https://alexisrjs.github.io/UPLregionalRosario/',
-    githubUrl: 'https://github.com/AlexisRjs/UPLregionalRosario'
   }
 ];
 

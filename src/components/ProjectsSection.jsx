@@ -54,13 +54,6 @@ export default function ProjectsSection() {
             >
               Software &amp; Full Stack
             </button>
-            <button 
-              className={`filter-btn ${filter === 'data' ? 'active' : ''}`}
-              onClick={() => handleFilterChange('data')}
-              onMouseEnter={() => soundEngine.playHover()}
-            >
-              Datos &amp; Visualización
-            </button>
           </div>
 
           {/* Projects Grid */}
@@ -174,7 +167,7 @@ export default function ProjectsSection() {
               </h2>
 
               {selectedProject.image ? (
-                <div style={{ width: '100%', height: '230px', borderRadius: 'var(--radius-md)', overflow: 'hidden', margin: '16px 0', border: '1px solid var(--border-subtle)', background: '#0e0e12' }}>
+                <div style={{ width: '100%', aspectRatio: '16 / 9', borderRadius: 'var(--radius-md)', overflow: 'hidden', margin: '16px 0', border: '1px solid var(--border-subtle)', background: 'var(--bg-primary)' }}>
                   <img src={selectedProject.image} alt={selectedProject.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center', display: 'block' }} />
                 </div>
               ) : (
@@ -195,7 +188,7 @@ export default function ProjectsSection() {
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', padding: 0 }}>
                   {selectedProject.architecture.map((item, i) => (
                     <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', color: 'var(--text-primary)', fontSize: '0.92rem' }}>
-                      <span className="check-icon" style={{ marginTop: '2px', color: 'var(--accent-blue)' }}>✓</span>
+                      <span className="check-icon" style={{ marginTop: '2px', color: 'var(--text-primary)' }}>✓</span>
                       <span>{item}</span>
                     </li>
                   ))}
